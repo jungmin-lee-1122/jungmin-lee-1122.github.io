@@ -685,6 +685,151 @@
   }
 }
 
+/* KEY POINT (강조 카드) */
+.pj-key {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 26px 24px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(139, 92, 246, 0.18), rgba(34, 211, 238, 0.06));
+  border: 1px solid rgba(139, 92, 246, 0.45);
+}
+
+.pj-key-t {
+  margin: 0 0 8px;
+  color: #22d3ee;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.pj-key > strong {
+  display: block;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+
+.pj-key-d {
+  margin: 10px 0 0;
+  color: #c7cede;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.pj-key-d b {
+  color: #fff;
+}
+
+.pj-flow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pj-flow::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: linear-gradient(180deg, #8b5cf6, #22d3ee);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+}
+
+.pj.is-visible .pj-flow::before {
+  transform: scaleY(1);
+}
+
+.pj-flow li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.pj-flow li > b {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0b1020;
+  border: 2px solid #8b5cf6;
+  color: #c4b5fd;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.pj-flow li:last-child > b {
+  border-color: #22d3ee;
+  color: #67e8f9;
+}
+
+.pj-flow li > div {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(8, 16, 32, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pj-flow em {
+  display: block;
+  font-style: normal;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.pj-flow small {
+  display: block;
+  margin-top: 2px;
+  color: #9ca3af;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.pj-did li.hl {
+  padding: 12px 14px 12px 32px;
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+.pj-did li.hl::before {
+  left: 14px;
+  top: calc(12px + 0.62em);
+  background: #22d3ee;
+}
+
+.pj-desc strong {
+  color: #fff;
+  font-weight: 800;
+}
+
+@media (max-width: 560px) {
+  .pj-key {
+    padding: 20px 16px;
+  }
+
+  .pj-key > strong {
+    font-size: 19px;
+  }
+}
+
 
     /* 프로젝트 페이지 전용 */
     body { background-color: #081020; }
@@ -759,11 +904,16 @@
           <a class="pj-shot" href="https://www.pc5aacademy.com" target="_blank" rel="noopener">
             <img src="project/5a-pyeongchon-main.jpg" alt="5A 아카데미 평촌점 홈페이지 PC·모바일 화면" loading="lazy">
           </a>
-          <div class="pj-sub">
-            <a href="https://www.pc5aacademy.com/admission/winter" target="_blank" rel="noopener">
-              <img src="project/5a-pyeongchon-winter.jpg" alt="2027 윈터스쿨 상세 랜딩 페이지" loading="lazy">
-              <span>2027 윈터스쿨 랜딩 페이지</span>
-            </a>
+          <div class="pj-key">
+            <p class="pj-key-t">KEY POINT</p>
+            <strong>강사진 ↔ 단과시간표 자동 연동 구조</strong>
+            <p class="pj-key-d">강좌를 선생님 데이터 안에 넣어 <b>한 번만 입력하면</b> 단과시간표 · 강좌 상세 · 선생님 상세에 동시에 반영되도록 데이터 구조부터 설계했습니다.</p>
+            <ol class="pj-flow">
+              <li><b>01</b><div><em>관리자 · 선생님 등록 + 개설 강좌 입력</em><small>모집대상 · 개강일 · 수업시간 · 수강료 · 교재 · 강의계획서</small></div></li>
+              <li><b>02</b><div><em>전체 강좌로 자동 평탄화</em><small>강사명 · 사진 · 과목을 강좌에 자동 결합</small></div></li>
+              <li><b>03</b><div><em>단과시간표 탭 · 과목 필터에 자동 노출</em><small>N수·고3 / 고2 / 고1 / 중3 / 특강</small></div></li>
+              <li><b>04</b><div><em>강좌 상세 ↔ 선생님 상세 상호 연결</em><small>공동 강사 · 강사 미정 강좌까지 처리</small></div></li>
+            </ol>
           </div>
         </div>
 
@@ -781,7 +931,7 @@
           </ul>
           <p class="pj-desc">
             대입 학원 평촌점의 공식 홈페이지를 처음부터 구축했습니다. 학원소개 · 모집안내 · 단과시간표 · 강사진 · 설명회 · 대입결과 등
-            20여 개 메뉴 페이지와, 학원 담당자가 직접 콘텐츠를 올리고 고칠 수 있는 관리자 페이지를 함께 만들었습니다.
+            20여 개 메뉴 페이지와 관리자 페이지를 함께 만들었고, 특히 <strong>선생님과 단과 강좌가 자동으로 연결되는 데이터 구조</strong>를 설계하는 데 가장 공을 들였습니다.
           </p>
 
           <div class="pj-contrib">
@@ -793,11 +943,12 @@
           <div class="pj-block">
             <h4>What I did</h4>
             <ul class="pj-did">
+              <li class="hl"><strong>강사진 ↔ 단과시간표 연동 구조 설계</strong> — 강좌를 선생님 데이터에 묶어 한 번 입력하면 단과시간표(모집대상 탭 · 과목 필터), 강좌 상세, 선생님 상세 '개설 강좌' 탭에 자동 반영. 공동 강사, 강사 미정 강좌(목록 숨김 + 시간표 노출)까지 처리</li>
               <li><strong>Next.js App Router + TypeScript</strong>로 사이트 전체 구조 설계, PC · 태블릿 · 모바일 반응형 구현</li>
               <li><strong>관리자 페이지(CMS)</strong> 구축 — 강사진 · 공지 · 설명회 · 영상 · 갤러리 · 식단표 · 합격현황 · 합격수기 등 11종 콘텐츠 등록/수정/삭제, 이미지 업로드</li>
               <li><strong>저장소 계층</strong> 설계 — 배포 환경은 Upstash Redis, 로컬은 JSON 파일로 자동 전환되도록 구성</li>
               <li><strong>설명회 예약 · 온라인 상담 폼</strong> — 접수 데이터를 Redis에 백업하고 Google Apps Script 웹훅으로 구글시트에 자동 전송</li>
-              <li><strong>2027 윈터스쿨 · PRE 윈터 랜딩</strong> — 스크롤 등장, 숫자 카운트업, 막대그래프, 학년 탭, 자동 슬라이드 인터랙션 구현, Shadow DOM으로 기존 사이트 스타일과 격리</li>
+              <li><strong>외부 제작 페이지 이식</strong> — 학원 담당자에게 전달받은 윈터스쿨 상세페이지(HTML)를 Shadow DOM으로 사이트에 이식해 스타일 충돌 없이 상담 · 브로셔 버튼과 연동</li>
               <li><strong>배포 · 운영</strong> — Vercel 배포, 가비아 DNS로 자체 도메인 연결, Vercel Analytics 적용, 이용약관 · 개인정보처리방침 모달</li>
             </ul>
           </div>
@@ -815,7 +966,8 @@
           <div class="pj-links">
             <a class="pj-btn pri" href="https://www.pc5aacademy.com" target="_blank" rel="noopener">사이트 보기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-            <a class="pj-btn" href="https://www.pc5aacademy.com/admission/winter" target="_blank" rel="noopener">윈터스쿨 페이지</a>
+            <a class="pj-btn" href="https://www.pc5aacademy.com/schedule" target="_blank" rel="noopener">단과시간표</a>
+            <a class="pj-btn" href="https://www.pc5aacademy.com/teachers" target="_blank" rel="noopener">강사진</a>
             <a class="pj-btn" href="https://github.com/jungmin-lee-1122/pc5a" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
@@ -827,11 +979,16 @@
           <a class="pj-shot" href="https://sw5a.vercel.app" target="_blank" rel="noopener">
             <img src="project/5a-suwon-main.jpg" alt="5A 아카데미 수원정자점 홈페이지 PC·모바일 화면" loading="lazy">
           </a>
-          <div class="pj-sub">
-            <a href="https://sw5a.vercel.app/admission/winter" target="_blank" rel="noopener">
-              <img src="project/5a-suwon-winter.jpg" alt="수원 2027 윈터스쿨 상세 페이지 합격실적 섹션" loading="lazy">
-              <span>윈터스쿨 상세 · 합격실적 섹션</span>
-            </a>
+          <div class="pj-key">
+            <p class="pj-key-t">KEY POINT</p>
+            <strong>하나의 코드로 두 지점 운영</strong>
+            <p class="pj-key-d">평촌점에서 만든 <b>강사진 ↔ 단과시간표 연동 구조</b>를 그대로 가져오고, 지점마다 다른 부분만 설정으로 분리했습니다.</p>
+            <ol class="pj-flow">
+              <li><b>01</b><div><em>지점별 설정 분리</em><small>지점명 · 메뉴 · 배너 · 포스터 · 연락처 · 약관</small></div></li>
+              <li><b>02</b><div><em>같은 코드베이스로 두 사이트 배포</em><small>평촌 · 수원 각각 독립된 데이터 저장소</small></div></li>
+              <li><b>03</b><div><em>지점 전환 탑바 · 전체 지점 모달</em><small>평촌 ↔ 수원 바로 이동</small></div></li>
+              <li><b>04</b><div><em>오픈 단계별 공개 스위치</em><small>단과시간표 · 강좌 상세 · 개설 강좌 '준비 중' 처리</small></div></li>
+            </ol>
           </div>
         </div>
 
@@ -849,7 +1006,7 @@
           </ul>
           <p class="pj-desc">
             수원정자점 신규 오픈에 맞춰 평촌점 사이트를 지점형 구조로 확장해 만든 홈페이지입니다.
-            지점별 설정을 분리해 같은 코드로 두 지점을 운영하고, 오픈 홍보 · 설명회 모집 · 윈터스쿨 모집에 맞춰 화면을 운영했습니다.
+            지점별 설정을 분리해 같은 코드로 두 지점을 운영하고, 오픈 홍보 · 설명회 모집 일정에 맞춰 화면을 운영했습니다.
           </p>
 
           <div class="pj-contrib">
@@ -864,8 +1021,8 @@
               <li><strong>지점형 구조 설계</strong> — 메뉴 · 배너 · 포스터 · 연락처를 설정 파일(config)로 분리해 평촌 ↔ 수원 지점 전환 탑바와 전체 지점 모달 구현</li>
               <li><strong>오픈 프로모션</strong> — PC/모바일 이미지를 따로 쓰는 배너 슬라이드, 메인 롤링 배너 · 포스터 운영 교체</li>
               <li><strong>설명회 · DB 수집</strong> — 설명회 신청/예약 · 상담 DB 폼을 Google Apps Script 3종으로 구글시트에 자동 적재</li>
-              <li><strong>오픈 전 공개 스위치</strong> — 단과시간표 · 강좌 상세 · 브로셔를 플래그 하나로 '준비 중' 처리</li>
-              <li><strong>수원 2027 윈터스쿨 랜딩</strong>과 지점 맞춤 이용약관 · 개인정보처리방침, 방문 통계(Vercel Analytics)</li>
+              <li class="hl"><strong>강사진 ↔ 단과시간표 연동 구조 재사용</strong> — 평촌과 같은 구조를 수원 데이터로 운영하고, 오픈 전에는 플래그 하나로 단과시간표 · 강좌 상세 · 개설 강좌를 '준비 중' 처리</li>
+              <li><strong>지점 맞춤 운영</strong> — 이용약관 · 개인정보처리방침 수원점 버전, 전달받은 윈터스쿨 상세페이지 이식, 방문 통계(Vercel Analytics)</li>
             </ul>
           </div>
 
@@ -882,7 +1039,7 @@
           <div class="pj-links">
             <a class="pj-btn pri" href="https://sw5a.vercel.app" target="_blank" rel="noopener">사이트 보기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-            <a class="pj-btn" href="https://sw5a.vercel.app/admission/winter" target="_blank" rel="noopener">윈터스쿨 페이지</a>
+            <a class="pj-btn" href="https://sw5a.vercel.app/teachers" target="_blank" rel="noopener">강사진</a>
             <a class="pj-btn" href="https://github.com/jungmin-lee-1122/sw5a" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
@@ -891,7 +1048,6 @@
     </div>
   </div>
 </section>
-
 
   <!-- =====================
        FOOTER
