@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>웹 개발 프로젝트 | 이정민 포트폴리오</title>
+  <link rel="icon" href="./favicon.png" type="favicon/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="5A 아카데미 평촌점 · 수원정자점 공식 홈페이지 — 기획 · 디자인 · 개발 · 배포 · 운영 1인 프로젝트 (기여도 100%)" />
+
+  <style>
+    /* =====================
+       기본 스타일
+       ===================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui,
+        sans-serif;
+      color: #222;
+      line-height: 1.6;
+      background-color: #f4f6fb;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 컬러 톤 (학원 컬러 맞춰 변경해도 됨) */
+    :root {
+      --color-primary: #1d3c7a; /* 네이비 */
+      --color-secondary: #f1a400; /* 포인트 */
+      --color-bg: #f4f6fb;
+      --color-border: #d7dcea;
+      --color-text-muted: #666;
+      --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.06);
+      --radius-lg: 14px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    section:nth-of-type(even) {
+      background-color: #ffffff;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 50px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 25px;
+      color: var(--color-text-muted);
+    }
+
+    /* =====================
+       헤더 & 네비게이션
+       ===================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 18px;
+    }
+
+    .logo-mark {
+  	width: 40px;
+  	height: 40px;
+  	object-fit: contain;
+  	border-radius: 8px;
+  	display: block;
+  	image-rendering: pixelated;
+	}
+
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    nav li a {
+      color: #444;
+      font-weight: 500;
+    }
+
+    nav li a:hover {
+      color: var(--color-primary);
+    }
+
+
+.work-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.work-head {
+  margin-bottom: 72px;
+}
+
+.section-eyebrow {
+  margin-bottom: 24px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #9ca3af;
+}
+
+.ppoint {
+  color: #8b5cf6;
+  font-weight: 900;
+}
+
+.work-title-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 36px;
+}
+
+.work-title-wrap h2 {
+  margin: 0;
+  font-size: clamp(56px, 8vw, 128px);
+  line-height: 0.9;
+  letter-spacing: -0.075em;
+  color: #f8fafc;
+  font-weight: 900;
+}
+
+.work-title-wrap strong {
+  flex-shrink: 0;
+  font-size: clamp(28px, 4vw, 72px);
+  line-height: 1;
+  color: #8b5cf6;
+  letter-spacing: -0.05em;
+}
+
+.work-desc {
+  max-width: 680px;
+  margin-top: 36px;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #aeb7c8;
+  font-weight: 500;
+}
+
+
+/* scroll motion */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+@media (max-width: 860px) {
+  .work-title-wrap { display: block; }
+  .work-title-wrap strong { display: block; margin-top: 24px; }
+  .work-desc br { display: none; }
+}
+@media (max-width: 560px) {
+  .work-inner { padding: 0 20px; }
+  .work-title-wrap h2 { font-size: 56px; }
+}
+
+
+	/* =====================
+       PROJECT SECTION CSS (웹 개발 프로젝트)
+       ===================== */
+.project-section {
+  position: relative;
+  overflow: hidden;
+  padding: 140px 0 120px;
+  background:
+    radial-gradient(circle at 80% 8%, rgba(139, 92, 246, 0.18), transparent 28%),
+    radial-gradient(circle at 10% 60%, rgba(34, 211, 238, 0.08), transparent 26%),
+    linear-gradient(180deg, #0b0f14 0%, #081020 100%);
+  color: #e5e7eb;
+}
+
+.project-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+  pointer-events: none;
+}
+
+.project-section::after {
+  content: "PROJECT";
+  position: absolute;
+  top: 40px;
+  right: -20px;
+  font-size: clamp(90px, 16vw, 240px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.pj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.pj {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding: 28px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+}
+
+.pj.rev .pj-media {
+  order: 2;
+}
+
+/* 이미지 */
+.pj-media {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 96px;
+}
+
+.pj-shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 4 / 3;
+  background: #111827;
+}
+
+.pj-shot img,
+.pj-sub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+
+.pj-shot:hover img,
+.pj-sub a:hover img {
+  transform: scale(1.04);
+  filter: brightness(0.8);
+}
+
+.pj-shot::after {
+  content: "VISIT SITE ↗";
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(8, 16, 32, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: 0.3s ease;
+}
+
+.pj-shot:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pj-sub a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 16 / 10;
+  background: #111827;
+}
+
+.pj-sub span {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(8, 16, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e5e7eb;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 텍스트 */
+.pj-body {
+  padding: 6px 4px;
+}
+
+.pj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.pj-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  color: #c4b5fd;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.pj-tags span.live {
+  border-color: rgba(34, 211, 238, 0.5);
+  color: #67e8f9;
+}
+
+.pj-tags span.live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6);
+  animation: pjLive 1.8s ease-out infinite;
+}
+
+@keyframes pjLive {
+  0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6); }
+  100% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0); }
+}
+
+.pj-no {
+  display: block;
+  color: #8b5cf6;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  margin-bottom: 8px;
+}
+
+.pj-body h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+}
+
+.pj-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #9ca3af;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pj-meta b {
+  color: #e5e7eb;
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.pj-desc {
+  margin: 18px 0 0;
+  color: #aeb7c8;
+  font-size: 15.5px;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+/* 기여도 */
+.pj-contrib {
+  margin-top: 26px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+.pj-contrib .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.pj-contrib .top span {
+  color: #d7dce7;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.pj-contrib .top b {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.pj-contrib .bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.pj-contrib .bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+  transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+.pj.is-visible .pj-contrib .bar span {
+  width: 100%;
+}
+
+.pj-contrib p {
+  margin: 10px 0 0;
+  color: #aeb7c8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* What I did / Stack */
+.pj-block {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pj-block h4 {
+  margin: 0 0 14px;
+  color: #22d3ee;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pj-did {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pj-did li {
+  position: relative;
+  padding-left: 18px;
+  color: #d7dce7;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.pj-did li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #8b5cf6;
+  transform: rotate(45deg);
+}
+
+.pj-did li strong {
+  color: #fff;
+  font-weight: 800;
+}
+
+.pj-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.pj-stack div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.pj-stack dt {
+  padding-top: 5px;
+  color: #6f7b90;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pj-stack dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.pj-stack dd span {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e5e7eb;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* 링크 버튼 */
+.pj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.pj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.pj-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.7);
+  background: rgba(139, 92, 246, 0.12);
+}
+
+.pj-btn.pri {
+  border-color: transparent;
+  background: linear-gradient(90deg, #7c3aed, #6d5dfc);
+  box-shadow: 0 12px 30px rgba(109, 93, 252, 0.35);
+}
+
+.pj-btn.pri:hover {
+  background: linear-gradient(90deg, #8b5cf6, #7c6dff);
+}
+
+.pj-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* responsive */
+@media (max-width: 980px) {
+  .pj {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .pj.rev .pj-media {
+    order: 0;
+  }
+
+  .pj-media {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .project-section {
+    padding: 100px 0 80px;
+  }
+
+  .pj {
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .pj-body {
+    padding: 4px 6px 10px;
+  }
+
+  .pj-stack div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .pj-stack dt {
+    padding-top: 0;
+  }
+
+  .pj-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+
+    /* 프로젝트 페이지 전용 */
+    body { background-color: #081020; }
+    section:nth-of-type(even) { background-color: transparent; }
+    nav li a.on { color: #6d5dfc; font-weight: 800; }
+    .back-link { display: none; font-size: 14px; font-weight: 700; color: #444; }
+    .back-link:hover { color: #6d5dfc; }
+    footer { background: #081020; color: #6f7b90; border-top: 1px solid rgba(255,255,255,.08); }
+    footer a { color: #aeb7c8; font-weight: 700; }
+    @media (max-width: 992px) {
+      nav ul { display: none; }
+      .back-link { display: inline-flex; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- =====================
+       HEADER
+       ===================== -->
+  <header>
+    <div class="container header-inner">
+      <a href="./" class="logo">
+        <img src="./favicon.png" alt="JM LEE Portfolio logo" class="logo-mark">
+        <span>JM LEE PORTFOLIO</span>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="./">HOME</a></li>
+          <li><a href="./#profile">PROFILE</a></li>
+          <li><a href="./project.html" class="on">PROJECT</a></li>
+          <li><a href="./#work">WORK</a></li>
+        </ul>
+      </nav>
+
+      <a href="./" class="back-link">← 포트폴리오 메인</a>
+    </div>
+  </header>
+
+  <!-- =====================
+       PROJECT (웹 개발 프로젝트)
+       ===================== -->
+  <section class="project-section" id="project">
+  <div class="work-inner">
+
+    <div class="work-head">
+      <p class="section-eyebrow">
+        <span class="ppoint">P</span>ROJECT
+      </p>
+
+      <div class="work-title-wrap">
+        <h2>
+          Web<br>
+          Development
+        </h2>
+        <strong>Next.js</strong>
+      </div>
+
+      <p class="work-desc">
+        기획 · 디자인 · 개발 · 배포 · 운영까지 혼자 맡아 만든,<br>
+        실제 학원에서 운영 중인 반응형 홈페이지와 관리자(CMS) 프로젝트입니다.
+      </p>
+    </div>
+
+    <div class="pj-list">
+
+      <!-- 01. 5A 아카데미 평촌점 -->
+      <article class="pj reveal-item">
+        <div class="pj-media">
+          <a class="pj-shot" href="https://www.pc5aacademy.com" target="_blank" rel="noopener">
+            <img src="project/5a-pyeongchon-main.jpg" alt="5A 아카데미 평촌점 홈페이지 PC·모바일 화면" loading="lazy">
+          </a>
+          <div class="pj-sub">
+            <a href="https://www.pc5aacademy.com/admission/winter" target="_blank" rel="noopener">
+              <img src="project/5a-pyeongchon-winter.jpg" alt="2027 윈터스쿨 상세 랜딩 페이지" loading="lazy">
+              <span>2027 윈터스쿨 랜딩 페이지</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pj-body">
+          <div class="pj-tags">
+            <span>개인 프로젝트</span>
+            <span class="live">실서비스 운영 중</span>
+          </div>
+          <span class="pj-no">PROJECT 01</span>
+          <h3>5A 아카데미 평촌점<br>공식 홈페이지</h3>
+          <ul class="pj-meta">
+            <li><b>기간</b>2026.08 ~ 2026.11</li>
+            <li><b>인원</b>1명</li>
+            <li><b>유형</b>반응형 웹 + 관리자(CMS)</li>
+          </ul>
+          <p class="pj-desc">
+            대입 학원 평촌점의 공식 홈페이지를 처음부터 구축했습니다. 학원소개 · 모집안내 · 단과시간표 · 강사진 · 설명회 · 대입결과 등
+            20여 개 메뉴 페이지와, 학원 담당자가 직접 콘텐츠를 올리고 고칠 수 있는 관리자 페이지를 함께 만들었습니다.
+          </p>
+
+          <div class="pj-contrib">
+            <div class="top"><span>CONTRIBUTION · 기여도</span><b>100%</b></div>
+            <div class="bar"><span></span></div>
+            <p>기획 · UI 디자인 · 프론트엔드 · 백엔드 API · 배포 · 운영 전 과정 단독 진행</p>
+          </div>
+
+          <div class="pj-block">
+            <h4>What I did</h4>
+            <ul class="pj-did">
+              <li><strong>Next.js App Router + TypeScript</strong>로 사이트 전체 구조 설계, PC · 태블릿 · 모바일 반응형 구현</li>
+              <li><strong>관리자 페이지(CMS)</strong> 구축 — 강사진 · 공지 · 설명회 · 영상 · 갤러리 · 식단표 · 합격현황 · 합격수기 등 11종 콘텐츠 등록/수정/삭제, 이미지 업로드</li>
+              <li><strong>저장소 계층</strong> 설계 — 배포 환경은 Upstash Redis, 로컬은 JSON 파일로 자동 전환되도록 구성</li>
+              <li><strong>설명회 예약 · 온라인 상담 폼</strong> — 접수 데이터를 Redis에 백업하고 Google Apps Script 웹훅으로 구글시트에 자동 전송</li>
+              <li><strong>2027 윈터스쿨 · PRE 윈터 랜딩</strong> — 스크롤 등장, 숫자 카운트업, 막대그래프, 학년 탭, 자동 슬라이드 인터랙션 구현, Shadow DOM으로 기존 사이트 스타일과 격리</li>
+              <li><strong>배포 · 운영</strong> — Vercel 배포, 가비아 DNS로 자체 도메인 연결, Vercel Analytics 적용, 이용약관 · 개인정보처리방침 모달</li>
+            </ul>
+          </div>
+
+          <div class="pj-block">
+            <h4>Language &amp; Skills</h4>
+            <dl class="pj-stack">
+              <div><dt>Language</dt><dd><span>TypeScript</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span></dd></div>
+              <div><dt>Framework</dt><dd><span>Next.js 16</span><span>React 19</span><span>Tailwind CSS v4</span></dd></div>
+              <div><dt>Backend</dt><dd><span>Next.js API Routes</span><span>Upstash Redis</span><span>Vercel Blob</span><span>Google Apps Script</span></dd></div>
+              <div><dt>Deploy</dt><dd><span>Vercel</span><span>Vercel Analytics</span><span>Gabia DNS</span><span>Git / GitHub</span></dd></div>
+            </dl>
+          </div>
+
+          <div class="pj-links">
+            <a class="pj-btn pri" href="https://www.pc5aacademy.com" target="_blank" rel="noopener">사이트 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a class="pj-btn" href="https://www.pc5aacademy.com/admission/winter" target="_blank" rel="noopener">윈터스쿨 페이지</a>
+            <a class="pj-btn" href="https://github.com/jungmin-lee-1122/pc5a" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02. 5A 아카데미 수원정자점 -->
+      <article class="pj rev reveal-item">
+        <div class="pj-media">
+          <a class="pj-shot" href="https://sw5a.vercel.app" target="_blank" rel="noopener">
+            <img src="project/5a-suwon-main.jpg" alt="5A 아카데미 수원정자점 홈페이지 PC·모바일 화면" loading="lazy">
+          </a>
+          <div class="pj-sub">
+            <a href="https://sw5a.vercel.app/admission/winter" target="_blank" rel="noopener">
+              <img src="project/5a-suwon-winter.jpg" alt="수원 2027 윈터스쿨 상세 페이지 합격실적 섹션" loading="lazy">
+              <span>윈터스쿨 상세 · 합격실적 섹션</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pj-body">
+          <div class="pj-tags">
+            <span>개인 프로젝트</span>
+            <span class="live">실서비스 운영 중</span>
+          </div>
+          <span class="pj-no">PROJECT 02</span>
+          <h3>5A 아카데미 수원정자점<br>공식 홈페이지</h3>
+          <ul class="pj-meta">
+            <li><b>기간</b>2026.08 ~ 2026.11</li>
+            <li><b>인원</b>1명</li>
+            <li><b>유형</b>신규 지점 오픈 홈페이지</li>
+          </ul>
+          <p class="pj-desc">
+            수원정자점 신규 오픈에 맞춰 평촌점 사이트를 지점형 구조로 확장해 만든 홈페이지입니다.
+            지점별 설정을 분리해 같은 코드로 두 지점을 운영하고, 오픈 홍보 · 설명회 모집 · 윈터스쿨 모집에 맞춰 화면을 운영했습니다.
+          </p>
+
+          <div class="pj-contrib">
+            <div class="top"><span>CONTRIBUTION · 기여도</span><b>100%</b></div>
+            <div class="bar"><span></span></div>
+            <p>기획 · UI 디자인 · 프론트엔드 · 백엔드 API · 배포 · 운영 전 과정 단독 진행</p>
+          </div>
+
+          <div class="pj-block">
+            <h4>What I did</h4>
+            <ul class="pj-did">
+              <li><strong>지점형 구조 설계</strong> — 메뉴 · 배너 · 포스터 · 연락처를 설정 파일(config)로 분리해 평촌 ↔ 수원 지점 전환 탑바와 전체 지점 모달 구현</li>
+              <li><strong>오픈 프로모션</strong> — PC/모바일 이미지를 따로 쓰는 배너 슬라이드, 메인 롤링 배너 · 포스터 운영 교체</li>
+              <li><strong>설명회 · DB 수집</strong> — 설명회 신청/예약 · 상담 DB 폼을 Google Apps Script 3종으로 구글시트에 자동 적재</li>
+              <li><strong>오픈 전 공개 스위치</strong> — 단과시간표 · 강좌 상세 · 브로셔를 플래그 하나로 '준비 중' 처리</li>
+              <li><strong>수원 2027 윈터스쿨 랜딩</strong>과 지점 맞춤 이용약관 · 개인정보처리방침, 방문 통계(Vercel Analytics)</li>
+            </ul>
+          </div>
+
+          <div class="pj-block">
+            <h4>Language &amp; Skills</h4>
+            <dl class="pj-stack">
+              <div><dt>Language</dt><dd><span>TypeScript</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span></dd></div>
+              <div><dt>Framework</dt><dd><span>Next.js 16</span><span>React 19</span><span>Tailwind CSS v4</span></dd></div>
+              <div><dt>Backend</dt><dd><span>Next.js API Routes</span><span>Upstash Redis</span><span>Vercel Blob</span><span>Google Apps Script</span></dd></div>
+              <div><dt>Deploy</dt><dd><span>Vercel</span><span>Vercel Analytics</span><span>Git / GitHub</span></dd></div>
+            </dl>
+          </div>
+
+          <div class="pj-links">
+            <a class="pj-btn pri" href="https://sw5a.vercel.app" target="_blank" rel="noopener">사이트 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a class="pj-btn" href="https://sw5a.vercel.app/admission/winter" target="_blank" rel="noopener">윈터스쿨 페이지</a>
+            <a class="pj-btn" href="https://github.com/jungmin-lee-1122/sw5a" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- =====================
+       FOOTER
+       ===================== -->
+  <footer>
+    <a href="./">← 포트폴리오 메인으로</a> &nbsp;·&nbsp; © JM Lee
+  </footer>
+
+  <script>
+    const revealItems = document.querySelectorAll('.reveal-item');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('is-visible'), index * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealItems.forEach((item) => revealObserver.observe(item));
+  </script>
+</body>
+</html>
